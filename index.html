@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyMC - React (CDN)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans:wght@400;600;700&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky-900: #0b1020;
+      --sky-800: #121a33;
+      --sky-700: #1b274b;
+      --leaf-500: #47c36b;
+      --gold-500: #f4d35e;
+      --discord: #5865f2;
+      --pixel-yellow: #f7c84c;
+      --text-soft: #d6ddf7;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Noto Sans", "Space Grotesk", system-ui, -apple-system, Segoe UI, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      color: #f5f7ff;
+      background-color: var(--sky-900);
+      background-image: url("ChatGPT Image 6 lut 2026, 22_28_55.png");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      animation: sky-shift 18s ease-in-out infinite;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .title-font {
+      font-family: "Press Start 2P", "Noto Sans", sans-serif;
+      letter-spacing: 0.3px;
+    }
+
+    .display-font {
+      font-family: "Bebas Neue", "Noto Sans", sans-serif;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .pixel-font {
+      font-family: "Press Start 2P", "Noto Sans", sans-serif;
+      letter-spacing: 0.4px;
+    }
+
+    .page-overlay {
+      position: fixed;
+      inset: 0;
+      background:
+        repeating-linear-gradient(120deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 24px),
+        radial-gradient(600px 300px at 20% 10%, rgba(71, 195, 107, 0.18), transparent 60%),
+        radial-gradient(700px 360px at 80% 20%, rgba(244, 211, 94, 0.2), transparent 60%),
+        linear-gradient(180deg, rgba(8, 10, 20, 0.55), rgba(8, 10, 20, 0.8));
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .cloud-layer {
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 15% 30%, rgba(255,255,255,0.18) 0 120px, transparent 140px),
+        radial-gradient(circle at 70% 20%, rgba(255,255,255,0.16) 0 160px, transparent 180px),
+        radial-gradient(circle at 40% 70%, rgba(255,255,255,0.12) 0 200px, transparent 220px);
+      filter: blur(2px);
+      opacity: 0.6;
+      animation: clouds 35s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 14, 28, 0.88);
+      border-bottom: 1px solid rgba(244, 211, 94, 0.16);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo img {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      object-fit: cover;
+    }
+
+    .logo-title {
+      font-size: 28px;
+    }
+
+    .logo-subtitle {
+      font-size: 12px;
+      color: #b9c4e6;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 12px;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 6px;
+      color: #dfe7ff;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--leaf-500), var(--gold-500));
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .hero {
+      position: relative;
+      padding: 130px 0 90px;
+      z-index: 1;
+      overflow: visible;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-card {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      box-shadow: none;
+      position: relative;
+      overflow: visible;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(244, 211, 94, 0.12);
+      color: #ffe6a7;
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 6vw, 72px);
+      margin: 16px 0 12px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      margin: 0 0 22px;
+      color: var(--text-soft);
+      font-size: clamp(14px, 2vw, 18px);
+      max-width: 560px;
+    }
+
+    .highlight-rgb {
+      background: linear-gradient(90deg, #ffcc00, #ff7a00, #ff3b3b, #a855f7, #22d3ee, #22c55e, #ffcc00);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: rgb-flow 4s linear infinite;
+      font-weight: 700;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 1px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      animation: btn-pop 2.8s ease-in-out infinite;
+    }
+
+    .btn-primary {
+      background: var(--pixel-yellow);
+      color: #1a1300;
+      box-shadow: 0 12px 30px rgba(244, 211, 94, 0.35);
+    }
+
+    .btn-discord {
+      background: var(--discord);
+      color: #ffffff;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 0 #1a1300;
+    }
+
+    .btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #1a1300;
+    }
+
+    .hero-render {
+      position: relative;
+      min-height: 520px;
+      display: grid;
+      align-items: center;
+      justify-items: end;
+      padding: 10px 0;
+    }
+
+    .hero-render::before,
+    .hero-render::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(244, 211, 94, 0.28), transparent 65%);
+      opacity: 0.8;
+      z-index: 0;
+    }
+
+    .hero-render::before {
+      width: 320px;
+      height: 320px;
+      right: 10%;
+      top: 10%;
+    }
+
+    .hero-render::after {
+      width: 420px;
+      height: 420px;
+      right: -5%;
+      bottom: -10%;
+      background: radial-gradient(circle, rgba(71, 195, 107, 0.25), transparent 70%);
+    }
+
+    .skin-render {
+      position: relative;
+      width: min(760px, 92vw);
+      max-width: 760px;
+      filter: none;
+      animation: float 4s ease-in-out infinite;
+      border: none;
+      box-shadow: none !important;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .float {
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .glow {
+      animation: glow 3.5s ease-in-out infinite;
+    }
+
+    .stat-row {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .stat {
+      background: rgba(13, 19, 38, 0.75);
+      border: 1px solid rgba(71, 195, 107, 0.25);
+      border-radius: 18px;
+      padding: 12px 14px;
+      text-align: center;
+      font-size: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 22px;
+      color: var(--gold-500);
+    }
+
+    .stat::after {
+      content: "";
+      position: absolute;
+      inset: -120% auto auto -60%;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(244, 211, 94, 0.25), transparent 65%);
+      animation: stat-glow 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .stat-number {
+      display: inline-block;
+      min-width: 92px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-pop {
+      animation: number-pop 0.5s ease;
+    }
+
+    .big-announce {
+      margin: 0 auto;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: #1b274b;
+      border: 2px solid var(--gold-500);
+      text-align: center;
+      font-size: clamp(12px, 1.6vw, 16px);
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+      width: min(900px, 94%);
+    }
+
+    .big-announce.rgb {
+      background: transparent;
+      border-color: transparent;
+      background-image: linear-gradient(90deg, #ff4d4d, #ffb347, #fff066, #66ff99, #66ccff, #b380ff, #ff4d4d);
+      background-size: 400% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: rgb-flow 6s linear infinite;
+      box-shadow: none;
+    }
+
+    .bossbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      padding: 8px 0;
+      background: rgba(10, 14, 28, 0.85);
+      border-bottom: 1px solid rgba(244, 211, 94, 0.25);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+    }
+
+    .bossbar .big-announce {
+      padding: 8px 14px;
+      font-size: clamp(11px, 1.4vw, 14px);
+      box-shadow: none;
+      border-width: 1px;
+    }
+
+    .motd-image {
+      margin-top: 14px;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 12px;
+      border: 1px solid rgba(244, 211, 94, 0.35);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    }
+
+    .section {
+      padding: 80px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-title {
+      font-size: clamp(30px, 4.6vw, 52px);
+      text-align: left;
+      margin-bottom: 24px;
+    }
+
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 120px;
+      height: 3px;
+      margin-top: 10px;
+      background: linear-gradient(90deg, var(--pixel-yellow), transparent);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: linear-gradient(135deg, rgba(16, 23, 46, 0.92), rgba(10, 15, 30, 0.92));
+      border: 1px solid rgba(244, 211, 94, 0.2);
+      border-radius: 20px;
+      padding: 22px;
+      min-height: 180px;
+      transition: transform 0.2s ease, border 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(244, 211, 94, 0.55);
+      box-shadow: 0 16px 34px rgba(0,0,0,0.3);
+    }
+
+    .card h3 {
+      margin: 12px 0 8px;
+      font-size: 18px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .step {
+      background: linear-gradient(135deg, rgba(16, 23, 46, 0.92), rgba(10, 15, 30, 0.92));
+      border-radius: 20px;
+      padding: 18px;
+      border: 1px solid rgba(244, 211, 94, 0.2);
+    }
+
+    .step span {
+      display: inline-flex;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--leaf-500), var(--gold-500));
+      color: #0b101f;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .cta-banner {
+      background: linear-gradient(135deg, rgba(17, 24, 48, 0.9), rgba(12, 18, 35, 0.9));
+      border-radius: 24px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+      border: 1px solid rgba(88, 101, 242, 0.45);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+    }
+
+    .cta-banner h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+    }
+
+    .mode-slider {
+      display: grid;
+      gap: 18px;
+    }
+
+    .mode-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .mode-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .slider-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 211, 94, 0.35);
+      background: rgba(17, 24, 48, 0.8);
+      color: #dfe7ff;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .mode-track {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(240px, 1fr);
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .mode-track::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .mode-track::-webkit-scrollbar-thumb {
+      background: rgba(244, 211, 94, 0.4);
+      border-radius: 999px;
+    }
+
+    .mode-card {
+      scroll-snap-align: start;
+      background: linear-gradient(135deg, rgba(16, 23, 46, 0.92), rgba(10, 15, 30, 0.92));
+      border: 1px solid rgba(244, 211, 94, 0.2);
+      border-radius: 20px;
+      padding: 18px;
+      min-height: 200px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .mode-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    }
+
+    .mode-card.available {
+      animation: mode-breathe 6s ease-in-out infinite;
+    }
+
+    .mode-card h3 {
+      margin: 8px 0;
+      font-size: 18px;
+    }
+
+    .mode-icon {
+      font-size: 26px;
+      line-height: 1;
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+    }
+
+    .mode-icon-image {
+      width: 36px;
+      height: 36px;
+      display: block;
+      object-fit: contain;
+    }
+
+    .card,
+    .step,
+    .server-live-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover,
+    .step:hover,
+    .server-live-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 36px rgba(0,0,0,0.35);
+    }
+
+    .server-live {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .server-live-card {
+      background: linear-gradient(135deg, rgba(16, 23, 46, 0.92), rgba(10, 15, 30, 0.92));
+      border: 1px solid rgba(244, 211, 94, 0.18);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(8, 12, 28, 0.45);
+    }
+
+    .server-live-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .server-live-title {
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .server-live-icon {
+      width: 40px;
+      height: 40px;
+      image-rendering: pixelated;
+    }
+
+    .server-live-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .server-live-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .server-live-item span {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .server-live-item strong {
+      font-size: 16px;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .server-live-motd {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .mode-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 14px;
+      color: #d6ddf7;
+      display: grid;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .mode-card ul li::before {
+      content: "• ";
+      color: var(--gold-500);
+      margin-right: 6px;
+    }
+
+    .mode-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: rgba(244, 211, 94, 0.15);
+      color: #ffe6a7;
+    }
+
+    .mode-card.hidden .mode-status {
+      background: rgba(244, 211, 94, 0.18);
+      color: var(--gold-500);
+    }
+
+    .mode-cta {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(244, 211, 94, 0.4);
+      background: rgba(17, 24, 48, 0.85);
+      color: #dfe7ff;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal.delay-1 { transition-delay: 0.1s; }
+    .reveal.delay-2 { transition-delay: 0.25s; }
+    .reveal.delay-3 { transition-delay: 0.4s; }
+    .reveal.delay-4 { transition-delay: 0.55s; }
+
+    footer {
+      padding: 30px 0 50px;
+      text-align: center;
+      color: #b9c4e6;
+      position: relative;
+      z-index: 1;
+      font-size: 12px;
+    }
+
+    .footer-sub {
+      margin-top: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #47c36b, #f4d35e);
+      color: #0b101f;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      z-index: 100;
+      animation: toast-in 0.35s ease-out;
+    }
+
+    @keyframes toast-in {
+      from { transform: translateX(-50%) translateY(-10px); opacity: 0; }
+      to { transform: translateX(-50%) translateY(0); opacity: 1; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(88, 101, 242, 0.35); }
+      50% { box-shadow: 0 0 35px rgba(244, 211, 94, 0.5); }
+    }
+
+    @keyframes sky-shift {
+      0%, 100% { filter: saturate(1) brightness(1); }
+      50% { filter: saturate(1.2) brightness(1.05); }
+    }
+
+    @keyframes clouds {
+      0% { transform: translateX(-2%); }
+      50% { transform: translateX(2%); }
+      100% { transform: translateX(-2%); }
+    }
+
+    @keyframes glow-orbit {
+      0%, 100% { transform: translate(0,0); opacity: 0.5; }
+      50% { transform: translate(-40px, 30px); opacity: 0.8; }
+    }
+
+    @keyframes btn-pop {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+
+    @keyframes number-pop {
+      0% { transform: scale(0.92); opacity: 0.6; }
+      60% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes rgb-flow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    @keyframes stat-glow {
+      0%, 100% { transform: translate(0, 0); opacity: 0.35; }
+      50% { transform: translate(40px, 20px); opacity: 0.7; }
+    }
+
+    @keyframes mode-breathe {
+      0%, 100% { transform: translateY(0); box-shadow: 0 10px 22px rgba(0,0,0,0.25); }
+      50% { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(0,0,0,0.35); }
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-render {
+        min-height: 420px;
+        justify-items: center;
+      }
+
+      .skin-render {
+        width: min(640px, 92vw);
+      }
+
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cta-banner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 90px;
+      }
+
+      .hero-render {
+        min-height: 360px;
+      }
+
+      .skin-render {
+        width: min(520px, 92vw);
+      }
+
+      .stat-row {
+        grid-template-columns: 1fr;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .mode-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-overlay"></div>
+  <div class="cloud-layer"></div>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    const MODES = [
+      {
+        title: "Survival",
+        icon: (
+          <img
+            src="variations-to-the-minecraft-logo-v0-0dzqovtefeqd1-removebg-preview.png"
+            alt="Survival"
+            className="mode-icon-image"
+            loading="lazy"
+            decoding="async"
+          />
+        ),
+        status: "DOSTĘPNY",
+        accent: "available",
+        bullets: ["Bitwy klanowe", "Codzienne nagrody", "Ekonomia serwera"],
+        cta: "Wybierz Tryb"
+      },
+      {
+        title: "Ukryte",
+        icon: "🎭",
+        status: "UKRYTE",
+        accent: "hidden",
+        bullets: ["Kurtyna zostanie podniesiona wkrótce...", "???", "Tajemniczy tryb", "Wkrótce więcej"],
+        cta: "Wybierz Tryb"
+      },
+      {
+        title: "Ukryte",
+        icon: "🎭",
+        status: "UKRYTE",
+        accent: "hidden",
+        bullets: ["Kurtyna zostanie podniesiona wkrótce...", "???", "Nieznane funkcje", "Wkrótce więcej"],
+        cta: "Wybierz Tryb"
+      }
+    ];
+
+    function ModeSlider() {
+      const trackRef = React.useRef(null);
+
+      const scrollByCard = (dir) => {
+        if (!trackRef.current) return;
+        const card = trackRef.current.querySelector(".mode-card");
+        const width = card ? card.getBoundingClientRect().width : 320;
+        trackRef.current.scrollBy({ left: dir * (width + 16), behavior: "smooth" });
+      };
+
+      return (
+        <div className="mode-slider">
+          <div className="mode-header">
+            <h2 className="section-title display-font">Tryby gry</h2>
+            <div className="mode-actions">
+              <button className="slider-btn" onClick={() => scrollByCard(-1)}>←</button>
+              <button className="slider-btn" onClick={() => scrollByCard(1)}>→</button>
+            </div>
+          </div>
+          <div className="mode-track" ref={trackRef}>
+            {MODES.map((mode, index) => (
+              <article className={`mode-card ${mode.accent}`} key={`${mode.title}-${index}`}>
+                <div className="mode-icon">{mode.icon}</div>
+                <div className="mode-status">{mode.status}</div>
+                <h3>{mode.title}</h3>
+                <ul>
+                  {mode.bullets.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <button className="mode-cta">{mode.cta}</button>
+              </article>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    function App() {
+      const [stats, setStats] = React.useState({
+        online: null,
+        max: null,
+        motd: null,
+        version: null,
+        software: null,
+        port: null,
+        hostname: null,
+        icon: null,
+        updatedAt: null
+      });
+      const [displayOnline, setDisplayOnline] = React.useState(0);
+      const [displayMax, setDisplayMax] = React.useState(0);
+      const [popKey, setPopKey] = React.useState(0);
+
+      const copyIP = () => {
+        navigator.clipboard.writeText("skymc.ddns.net");
+        const notification = document.createElement("div");
+        notification.textContent = "✅ Skopiowano IP pomyślnie!";
+        notification.className = "toast";
+        document.body.appendChild(notification);
+        setTimeout(() => notification.remove(), 2000);
+      };
+
+      React.useEffect(() => {
+        const API_URL = "https://api.mcsrvstat.us/2/skymc.ddns.net";
+        let alive = true;
+
+        const loadStats = async () => {
+          try {
+            const res = await fetch(API_URL, { cache: "no-store" });
+            if (!res.ok) return;
+            const data = await res.json();
+            if (!alive) return;
+            const online = data?.players?.online ?? null;
+            const max = data?.players?.max ?? null;
+            const motdClean = data?.motd?.clean ?? null;
+            const motd = Array.isArray(motdClean) ? motdClean.join(" ") : motdClean;
+            const version = data?.version ?? data?.version?.name ?? null;
+            const software = data?.software?.name ?? data?.software ?? null;
+            const port = data?.port ?? null;
+            const hostname = data?.hostname ?? null;
+            const icon = data?.icon ?? null;
+            setStats({
+              online,
+              max,
+              motd,
+              version,
+              software,
+              port,
+              hostname,
+              icon,
+              updatedAt: Date.now()
+            });
+          } catch (e) {
+            // ignore temporary fetch errors
+          }
+        };
+
+        loadStats();
+        const interval = setInterval(loadStats, 5000);
+
+        const items = document.querySelectorAll(".reveal");
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+              }
+            });
+          },
+          { threshold: 0.15 }
+        );
+        items.forEach((el) => observer.observe(el));
+        return () => {
+          alive = false;
+          clearInterval(interval);
+          observer.disconnect();
+        };
+      }, []);
+
+      React.useEffect(() => {
+        if (stats.online === null) return;
+        const startOnline = displayOnline;
+        const startMax = displayMax;
+        const endOnline = Number(stats.online) || 0;
+        const endMax = Number(stats.max) || 0;
+        const duration = 700;
+        const startTime = performance.now();
+        setPopKey((k) => k + 1);
+
+        const tick = (now) => {
+          const t = Math.min(1, (now - startTime) / duration);
+          const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          setDisplayOnline(Math.round(startOnline + (endOnline - startOnline) * eased));
+          setDisplayMax(Math.round(startMax + (endMax - startMax) * eased));
+          if (t < 1) requestAnimationFrame(tick);
+        };
+
+        requestAnimationFrame(tick);
+      }, [stats.online, stats.max]);
+
+      return (
+        <>
+          <div className="bossbar">
+            <div className="container">
+              <div className="big-announce rgb">DARMOWE KLUCZE CODZIENNIE O GODZINIE 18:00</div>
+            </div>
+          </div>
+
+          <nav className="nav">
+            <div className="container nav-inner">
+              <div className="logo">
+                <img src="ChatGPT Image 6 lut 2026, 22_21_13.png" alt="SkyMC logo" />
+                <div>
+                  <div className="display-font logo-title">SkyMC</div>
+                  <div className="logo-subtitle">Serwer Minecraft 1.20+</div>
+                </div>
+              </div>
+              <div className="nav-links">
+                <a href="#tryby">Tryby</a>
+                <a href="#features">Dlaczego my</a>
+                <a href="#dolacz">Jak dołączyć</a>
+                <a href="#discord">Discord</a>
+              </div>
+            </div>
+          </nav>
+
+          <main className="container">
+            <section className="hero">
+              <div className="hero-grid">
+                <div className="hero-card reveal delay-1">
+                  <div className="hero-tag">✅ Brak Pay‑to‑Win • ⚡ 1.20+ • 🛡️ Anty‑cheat</div>
+                  <h1 className="display-font">SkyMC — serwer, do którego chcesz wracać</h1>
+                  <p>Hej! Jesteśmy serwerem Minecraft SkyMC. Współpracujemy z SkyHostem, aby zapewnić stabilny i szybki serwer. Wejdź, zbuduj bazę i pokaż kto rządzi!</p>
+                  <div className="cta-row">
+                    <button className="btn btn-primary pixel-font" onClick={copyIP}>⛏️ Skopiuj IP serwera</button>
+                    <a className="btn btn-discord pixel-font" href="https://discord.gg/xQ4yB6mpA5" target="_blank" rel="noreferrer">💬 Dołącz do Discorda</a>
+                  </div>
+                </div>
+                <div className="hero-render reveal delay-2">
+                  <img className="skin-render" src="ChatGPT Image 8 lut 2026, 11_39_12.png" alt="Render skina Minecraft" />
+                </div>
+              </div>
+            </section>
+
+            <section id="status" className="section reveal delay-2">
+              <div className="server-live">
+                <div className="server-live-card">
+                  <div className="server-live-header">
+                    <div className="server-live-title">Status serwera na zywo</div>
+                    {stats.icon ? <img className="server-live-icon" src={stats.icon} alt="Server icon" /> : null}
+                  </div>
+                  <div className="server-live-grid">
+                    <div className="server-live-item">
+                      <span>Online</span>
+                      <strong>{stats.online !== null ? `${displayOnline}/${displayMax || "?"}` : "Brak danych"}</strong>
+                    </div>
+                    <div className="server-live-item">
+                      <span>Wersja</span>
+                      <strong>{stats.version || "Brak danych"}</strong>
+                    </div>
+                    <div className="server-live-item">
+                      <span>Silnik</span>
+                      <strong>{stats.software || "Brak danych"}</strong>
+                    </div>
+                    <div className="server-live-item">
+                      <span>Hostname</span>
+                      <strong>{stats.hostname || "Brak danych"}</strong>
+                    </div>
+                    <div className="server-live-item">
+                      <span>Port</span>
+                      <strong>{stats.port || "Brak danych"}</strong>
+                    </div>
+                  </div>
+                  <p className="server-live-motd">{stats.motd || "Brak MOTD"}</p>
+                </div>
+              </div>
+            </section>
+
+            <section id="tryby" className="section reveal delay-2">
+              <ModeSlider />
+            </section>
+
+            <section id="features" className="section reveal delay-3">
+              <h2 className="section-title display-font">Dlaczego SkyMC?</h2>
+              <div className="cards">
+                <div className="card">
+                  <h3>Stabilny serwer</h3>
+                  <p>Optymalizacja i szybki czas reakcji — zero lagów, więcej gry.</p>
+                </div>
+                <div className="card">
+                  <h3>System rozwoju</h3>
+                  <p>Ulepszaj ekwipunek, rankingi i osiągnięcia, by się wyróżnić.</p>
+                </div>
+                <div className="card">
+                  <h3>Aktywna moderacja</h3>
+                  <p>Bezpieczna rozgrywka dzięki aktywnym moderatorom.</p>
+                </div>
+              </div>
+            </section>
+
+            <section id="dolacz" className="section reveal delay-3">
+              <h2 className="section-title display-font">Jak dołączyć?</h2>
+              <div className="steps">
+                <div className="step">
+                  <span>1</span>
+                  <h3>Zainstaluj Minecraft</h3>
+                  <p>Wersja Java 1.20 lub nowsza.</p>
+                </div>
+                <div className="step">
+                  <span>2</span>
+                  <h3>Dodaj serwer</h3>
+                  <p>Multiplayer → Add Server.</p>
+                </div>
+                <div className="step">
+                  <span>3</span>
+                  <h3>Wpisz IP</h3>
+                  <p><strong>skymc.ddns.net</strong></p>
+                </div>
+                <div className="step">
+                  <span>4</span>
+                  <h3>Wejdź do gry</h3>
+                  <p>Dołącz i baw się z ekipą.</p>
+                </div>
+              </div>
+            </section>
+
+            <section id="discord" className="section reveal delay-4">
+              <div className="cta-banner">
+                <div>
+                  <h3 className="title-font">Dołącz do społeczności</h3>
+                  <p>Ogłoszenia, eventy, konkursy i wsparcie — wszystko na Discordzie.</p>
+                </div>
+                <div className="cta-row">
+                  <a className="btn btn-discord pixel-font" href="https://discord.gg/xQ4yB6mpA5" target="_blank" rel="noreferrer">💬 Dołącz do Discorda</a>
+                  <button className="btn btn-primary pixel-font" onClick={copyIP}>⛏️ Skopiuj IP serwera</button>
+                </div>
+              </div>
+            </section>
+
+          </main>
+
+          <footer>
+            <div className="container">
+              <div>&copy; 2026 SkyMC. Wszystkie prawa zastrzeżone.</div>
+              <div className="footer-sub">Zbudowane z pasji do Minecrafta.</div>
+            </div>
+          </footer>
+        </>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>
